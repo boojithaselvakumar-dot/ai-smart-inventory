@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Inventory Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>SmartStock</h2>
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="#" class="active" onclick="showPage('dashboard')">Dashboard</a>
+    <a href="#" onclick="showPage('products')">Products</a>
+    <a href="#" onclick="showPage('stock')">Stock Management</a>
+    <a href="#" onclick="showPage('suppliers')">Suppliers</a>
+    <a href="#" onclick="showPage('reports')">Reports</a>
+    <a href="#" onclick="showPage('settings')">Settings</a>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Smart Inventory Management</h1>
+            <p>Welcome back! Here's your inventory overview.</p>
+        </div>
+        <div class="profile">Admin</div>
+    </header>
+
+    <section id="dashboard" class="page">
+        <h2>Dashboard Overview</h2>
+
+        <div class="cards">
+            <div class="card">
+                <p>Total Products</p>
+                <h2 id="totalProducts">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Stock</p>
+                <h2 id="totalStock">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Low Stock Items</p>
+                <h2 id="lowStock">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Suppliers</p>
+                <h2 id="totalSuppliers">0</h2>
+            </div>
+        </div>
+
+        <h2>Recent Products</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody id="dashboardTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="products" class="page hidden">
+        <h2>Product Management</h2>
+
+        <div class="form-box">
+            <input id="productName" placeholder="Product Name">
+            <input id="category" placeholder="Category">
+            <input id="quantity" type="number" placeholder="Quantity">
+            <input id="price" type="number" placeholder="Price">
+            <button onclick="addProduct()">Add Product</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="productTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="stock" class="page hidden">
+        <h2>Stock Management</h2>
+        <p>Products with quantity below 10 are marked as low stock.</p>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Available Stock</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="stockTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="suppliers" class="page hidden">
+        <h2>Supplier Management</h2>
+
+        <div class="form-box">
+            <input id="supplierName" placeholder="Supplier Name">
+            <input id="supplierPhone" placeholder="Phone Number">
+            <button onclick="addSupplier()">Add Supplier</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Supplier Name</th>
+                        <th>Phone Number</th>
+                    </tr>
+                </thead>
+                <tbody id="supplierTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="reports" class="page hidden">
+        <h2>Inventory Reports</h2>
+        <p>Download your current inventory report.</p>
+        <button onclick="exportReport()">Download CSV Report</button>
+    </section>
+
+    <section id="settings" class="page hidden">
+        <h2>Settings</h2>
+        <p>Smart Inventory Management System</p>
+        <p>Version 1.0</p>
+    </section>
+
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
